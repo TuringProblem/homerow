@@ -1,6 +1,7 @@
 import { useEffect, useReducer } from "react";
 import { newWord, press, type WordState } from "./hb-core/engine";
 import { pickWord } from "./data/words/words";
+import { Word } from "./components/";
 
 type AppState = {
   current: WordState;
@@ -39,12 +40,14 @@ export const App = () => {
       e.preventDefault();
       dispatch({ type: "key", key: e.key.toLowerCase(), r: Math.random() });
     }
+
     window.addEventListener("keydown", onKey);
+
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
-    <main className="stage">
+    <main className="flex flex-col gap-4">
       <Word key={s.count} state={s.current} />
       <p className={s.started ? "hint hidden" : "hint"}>Start typing</p>
       <p className="stats">
@@ -52,25 +55,6 @@ export const App = () => {
         <span><strong>{s.streak}</strong> perfect in a row</span>
       </p>
     </main>
-  );
-}
-
-const Word = ({ state }: { state: WordState }) => {
-  const { word, pos, missed, errors } = state;
-
-  return (
-    <div className="word" aria-label={word} aria-live="polite">
-      {[...word].map((ch, i) => {
-        const cls = ["tile"];
-
-        if (i < pos) cls.push("typed");
-        if (i === pos) cls.push("current");
-        if (i === pos && missed) cls.push("miss");
-
-        const key = i === pos ? `${i}-${errors}` : String(i);
-        return <span key={key} className={cls.join(" ")}>{ch}</span>;
-      })}
-    </div>
   );
 }
 
