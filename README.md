@@ -15,4 +15,12 @@
 <div/>
 <div align="left"><div/>
 
+-----
+### Legend
+
+> See [core](#./core/README.md)
+> 
+> See [scripts](#./scripts/README.md)
+
+
 ***More coming soon...***
