@@ -1,5 +1,5 @@
 
-![Logo](./main-app/src/assets/homerow-logo.png)
+![Logo](./core/src/assets/homerow-logo.png)
 
 # Homebrew Repository
 
