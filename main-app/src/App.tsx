@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import reactLogo from './assets/homerow-app-icon-512.png'
+import viteLogo from './assets/homerow-logo-dark.png'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
 
+  // all this need to get fixed, but for now we will keep it.
   return (
     <>
       <section id="center">
@@ -27,6 +28,8 @@ function App() {
       <div className="ticks"></div>
 
       <section id="next-steps">
+
+        {/**
         <div id="docs">
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#documentation-icon"></use>
@@ -105,6 +108,7 @@ function App() {
             </li>
           </ul>
         </div>
+*/}
       </section>
 
       <div className="ticks"></div>
