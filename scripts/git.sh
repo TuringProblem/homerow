@@ -15,7 +15,6 @@ function githubPush() {
 }
 
 function executeCommand () {
-  local value="$1"
   githubPush "$1"
   return 0;
 }
