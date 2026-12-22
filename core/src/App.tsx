@@ -47,10 +47,10 @@ export const App = () => {
   }, []);
 
   return (
-    <main className="min-h-full bg-hb-bg">
+    <main className="flex flex-col justify-center min-h-screen bg-hb-bg">
       <div className="flex flex-col gap-4">
         <div className="p-4"  >
-          <Word key={s.count} state={s.current} className="bg-hb-off-white/50 text-white rounded-md" />
+          <Word key={s.count} state={s.current} className="text-white rounded-md" />
           <p className={s.started ? "hint hidden" : "hint"}>Start typing</p>
         </div>
 

@@ -33,7 +33,10 @@ export const Word: FC<WordProps> = ({ state, className }) => {
         const key = i === pos ? `${i}-${errors}` : String(i);
         console.log(`ch: ${ch}\n i: ${i}\ncls: ${cls}\nkey: ${key}`);
 
-        return <span key={key} className={i === pos ? `text-black p-4` : `${cls.join(" ")} p-4`}>{ch}</span>;
+        return <span key={key} className={
+          i === pos && !missed ? `text-2xl text-black p-4 bg-hb-off-white/20 rounded-sm` :
+            i === pos && missed ? `text-2xl text-red p-4 bg-[#ff0000]/20 rounded-sm` : `text-2xl ${cls.join(" ")} p-4`
+        }>{ch}</span>;
       })}
     </div>
   );

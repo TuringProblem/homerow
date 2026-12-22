@@ -30,6 +30,8 @@
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
+  margin: 0px;
+  min-height: full;
   letter-spacing: 0.18px;
   color-scheme: light dark;
   color: var(--text);
