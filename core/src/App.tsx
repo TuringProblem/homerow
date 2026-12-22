@@ -47,14 +47,18 @@ export const App = () => {
   }, []);
 
   return (
-    <main className="flex flex-col gap-4">
-      <Word key={s.count} state={s.current} className="bg-black" />
-      <p className={s.started ? "hint hidden" : "hint"}>Start typing</p>
+    <main className="min-h-full bg-hb-navy">
+      <div className="flex flex-col gap-4">
+        <div className="p-4"  >
+          <Word key={s.count} state={s.current} className="bg-hb-off-white text-white" />
+          <p className={s.started ? "hint hidden" : "hint"}>Start typing</p>
+        </div>
 
-      <p className="stats">
-        <span><strong>{s.count}</strong> words</span>
-        <span><strong>{s.streak}</strong> perfect in a row</span>
-      </p>
+        <p className="stats">
+          <span><strong>{s.count}</strong> words</span>
+          <span><strong>{s.streak}</strong> perfect in a row</span>
+        </p>
+      </div>
     </main>
   );
 }

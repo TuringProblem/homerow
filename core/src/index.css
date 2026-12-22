@@ -1,3 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hb-navy: #172B57;
+  --color-hb-Lavender: #D3B8E9;
+  --color-hb-Orchid: #BE82C0;
+  --color-hb-periwinkle: #7380BB;
+  --color-hb-Pink: #EF84BB;
+  --color-hb-off-white: #FAF7FD;
+  --color-hb-mist: #F4EEFB;
+}
+
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
