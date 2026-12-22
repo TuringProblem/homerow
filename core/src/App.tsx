@@ -2,6 +2,7 @@ import { useEffect, useReducer } from "react";
 import { newWord, press, type WordState } from "./hb-core/engine";
 import { pickWord } from "./data/words/words";
 import { Word } from "./components/";
+import logo from "./assets/homerow-mark.svg";
 
 type AppState = {
   current: WordState;
@@ -47,19 +48,25 @@ export const App = () => {
   }, []);
 
   return (
-    <main className="flex flex-col justify-center min-h-screen bg-hb-bg">
-      <div className="flex flex-col gap-4">
-        <div className="p-4"  >
-          <Word key={s.count} state={s.current} className="text-white rounded-md" />
-          <p className={s.started ? "hint hidden" : "hint"}>Start typing</p>
-        </div>
+    <div className="flex flex-col gap-16 min-h-screen bg-hb-bg">
+      <header>
+        <img src={logo} />
+      </header>
 
-        <p className="stats">
-          <span><strong>{s.count}</strong> words</span>
-          <span><strong>{s.streak}</strong> perfect in a row</span>
-        </p>
-      </div>
-    </main>
+      <main className="flex flex-col justify-center ">
+        <div className="flex flex-col gap-4">
+          <div className="p-4"  >
+            <Word key={s.count} state={s.current} className="text-white rounded-md" />
+            <p className={s.started ? "hint hidden" : "hint"}>Start typing</p>
+          </div>
+
+          <p className="stats">
+            <span><strong>{s.count}</strong> words</span>
+            <span><strong>{s.streak}</strong> perfect in a row</span>
+          </p>
+        </div>
+      </main>
+    </div>
   );
 }
 
