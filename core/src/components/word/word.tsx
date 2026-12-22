@@ -23,7 +23,7 @@ export const Word: FC<WordProps> = ({ state, className }) => {
   return (
     <div className={`flex p-4 justify-center ${className}`} aria-label={word} aria-live="polite" >
       {[...word].map((ch, i) => {
-        const cls = ["tile"];
+        const cls: string[] = ["tile"];
 
 
         if (i < pos) cls.push("typed");
@@ -33,7 +33,7 @@ export const Word: FC<WordProps> = ({ state, className }) => {
         const key = i === pos ? `${i}-${errors}` : String(i);
         console.log(`ch: ${ch}\n i: ${i}\ncls: ${cls}\nkey: ${key}`);
 
-        return <span key={key} className={`${cls.join(" ")} p-4`}>{ch}</span>;
+        return <span key={key} className={i === pos ? `text-black p-4` : `${cls.join(" ")} p-4`}>{ch}</span>;
       })}
     </div>
   );
