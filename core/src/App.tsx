@@ -3,7 +3,7 @@ import { newWord, press, type WordState } from "./hb-core/engine";
 import { pickWord } from "./data/";
 import { Word } from "./components/";
 import logo from "./assets/homerow-mark.svg";
-import type { WordType } from "./data/types/wordtypes";
+// import type { WordType } from "./data/types/wordtypes";
 
 export type AppState = {
   current: WordState;
@@ -37,7 +37,7 @@ const initial: AppState = {
 export const App = () => {
   // AppState for reducer && initial
   const [s, dispatch] = useReducer(reducer, initial);
-  const [val, setVal] = useState("normal");
+  const [val] = useState("normal");
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
