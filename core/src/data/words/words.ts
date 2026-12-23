@@ -32,7 +32,7 @@ const WORDS: string[] = [
 
 export const filterValue = (val: string[], previous?: string) => { return previous ? val.filter((w) => w !== previous) : val }
 
-export const pickWord = (r: number, previous?: string, wordType?: WordType): string => {
+export const pickWord = (r: number, previous?: string, wordType?: WordType | string): string => {
   let pool: string[] = [];
   switch (wordType) {
     case "java": pool = filterValue(MAPPED_WORDS["java"], previous); break;

@@ -1,16 +1,14 @@
 import type { FC } from 'react';
-import type { AppState } from '../../App';
-import { Word } from '../word';
 
 type SelectorProps = {
-  state: AppState;
   type?: string;
+  onClick?: () => string;
 }
 
-export const Selector: FC<SelectorProps> = ({ state }) => {
+export const Selector: FC<SelectorProps> = ({ type, onClick }) => {
   return (
-    <div className="">
-      <Word key={state.count} state={state.current} />
+    <div className="" onClick={onClick}>
+      <p>{type}</p>
     </div>
   );
 }

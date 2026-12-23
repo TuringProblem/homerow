@@ -1,4 +1,4 @@
-#### [Go Back →](https://github.com/TuringProblem/homerow/blob/main/README.md)
+#### [← Go Back](https://github.com/TuringProblem/homerow/blob/main/README.md)
 # Running the Shell Scripts
 
 ### `./git.sh`
