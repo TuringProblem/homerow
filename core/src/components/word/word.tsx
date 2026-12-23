@@ -35,7 +35,8 @@ export const Word: FC<WordProps> = ({ state, className }) => {
 
         return <span key={key} className={
           i === pos && !missed ? `text-4xl text-black p-4 bg-hb-off-white/20 rounded-sm` :
-            i === pos && missed ? `text-4xl text-red p-4 bg-[#ff0000]/20 rounded-sm` : `text-4xl ${cls.join(" ")} p-4`
+            i === pos && missed ? `text-4xl text-red p-4 bg-[#ff0000]/20 rounded-sm`
+              : `text-4xl ${cls.join(" ")} p-4`
         }>{ch}</span>;
       })}
     </div>

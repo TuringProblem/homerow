@@ -1,20 +1,21 @@
 import { useEffect, useReducer } from "react";
 import { newWord, press, type WordState } from "./hb-core/engine";
-import { pickWord } from "./data/words/words";
+import { pickWord } from "./data/";
 import { Word } from "./components/";
 import logo from "./assets/homerow-mark.svg";
 
-type AppState = {
+export type AppState = {
   current: WordState;
   count: number;
   streak: number;
   started: boolean;
 };
 
-type Action = { type: "key"; key: string; r: number };
+type Action = { type: "key"; key: string; r: number; };
 
 const reducer = (s: AppState, a: Action): AppState => {
   const { state, done } = press(s.current, a.key);
+
   if (!done) return { ...s, current: state, started: true };
 
   return {
@@ -26,13 +27,14 @@ const reducer = (s: AppState, a: Action): AppState => {
 }
 
 const initial: AppState = {
-  current: newWord(pickWord(Math.random())),
+  current: newWord(pickWord(Math.random(), "", "normal")),
   count: 0,
   streak: 0,
   started: false,
 };
 
 export const App = () => {
+  // AppState for reducer && initial
   const [s, dispatch] = useReducer(reducer, initial);
 
   useEffect(() => {
@@ -48,9 +50,12 @@ export const App = () => {
   }, []);
 
   return (
-    <div className="flex flex-col gap-16 min-h-screen bg-hb-bg">
-      <header>
-        <img src={logo} />
+    <div className="flex flex-col min-h-screen bg-hb-bg">
+      {/**Switch this header with the header component**/}
+      <header className="sticky top-0 flex items-center justify-between h-16 px-6 border-b border-white/10">
+        <div className="hover:cursor-pointer">
+          <img src={logo} width={40} height={40} />
+        </div>
       </header>
 
       <main className="flex flex-col justify-center ">
@@ -66,6 +71,9 @@ export const App = () => {
           </p>
         </div>
       </main>
+
+      {/**Switch this footer with the footer component**/}
+      <footer>Created by <a href="https://github.com/TuringProblem">TuringProblem</a></footer>
     </div>
   );
 }

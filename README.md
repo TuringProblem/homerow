@@ -18,9 +18,9 @@
 -----
 ### Legend
 
-> See [core](#./core/README.md)
+> See [core](https://github.com/TuringProblem/homerow/blob/main/core/README.md)
 > 
-> See [scripts](#./scripts/README.md)
+> See [scripts](https://github.com/TuringProblem/homerow/blob/main/scripts/README.md)
 
 
 ***More coming soon...***
