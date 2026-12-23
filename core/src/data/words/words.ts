@@ -39,13 +39,19 @@ const WORDS: string[] = [
 
 export const filterValue = (val: string[], previous?: string) => { return previous ? val.filter((w) => w !== previous) : val }
 export const getWords = (val: MappedWordObj[]): string[] => val.map(x => x.word);
+export const getXp = (val: string, type: string): number => {
+  if (type === "java") return MAPPED_WORDS.java.filter(x => x.word === val).map(x => x.xp).reduce((acc, n) => acc + n);
+  if (type === "normal") return MAPPED_WORDS.normal.filter(x => x.word === val).map(x => x.xp).reduce((acc, n) => acc + n);
 
-export const pickWord = (r: number, previous?: string, wordType?: WordType | string): string => {
+  return 0;
+}
+
+export const pickWords = (r: number, previous?: string, wordType?: WordType | string): string => {
 
   let pool: string[] = [];
   switch (wordType) {
-    case "java": pool = filterValue(getWords(MAPPED_WORDS.java), previous); break;
-    case "normal": pool = filterValue(getWords(MAPPED_WORDS.normal), previous); break;
+    case "java": pool = filterValue(getWords(MAPPED_WORDS.java), previous); console.log(getXp(pool[Math.floor(r * pool.length)], "java")); break;
+    case "normal": pool = filterValue(getWords(MAPPED_WORDS.normal), previous); console.log(getXp(pool[Math.floor(r * pool.length)], "normal")); break;
     default:
   }
 

@@ -31,7 +31,7 @@ export const Word: FC<WordProps> = ({ state, className }) => {
         if (i === pos && missed) cls.push("miss");
 
         const key = i === pos ? `${i}-${errors}` : String(i);
-        console.log(`ch: ${ch}\n i: ${i}\ncls: ${cls}\nkey: ${key}`);
+        // console.log(`ch: ${ch}\n i: ${i}\ncls: ${cls}\nkey: ${key}`);
 
         return <span key={key} className={
           i === pos && !missed ? `text-4xl text-black p-4 bg-hb-off-white/20 rounded-sm` :

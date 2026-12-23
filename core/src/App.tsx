@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useState } from "react";
 import { newWord, press, type WordState } from "./hb-core/engine";
-import { pickWord } from "./data/";
+import { pickWords } from "./data/";
 import { Word } from "./components/";
 import logo from "./assets/homerow-mark.svg";
 // import type { WordType } from "./data/types/wordtypes";
@@ -20,7 +20,7 @@ const reducer = (s: AppState, a: Action): AppState => {
   if (!done) return { ...s, current: state, started: true };
 
   return {
-    current: newWord(pickWord(a.r, state.word, a.wordType)),
+    current: newWord(pickWords(a.r, state.word, a.wordType)),
     count: s.count + 1,
     streak: state.errors === 0 ? s.streak + 1 : 0,
     started: true,
@@ -28,7 +28,7 @@ const reducer = (s: AppState, a: Action): AppState => {
 }
 
 const initial: AppState = {
-  current: newWord(pickWord(Math.random(), "", "normal")),
+  current: newWord(pickWords(Math.random(), "", "normal")),
   count: 0,
   streak: 0,
   started: false,
