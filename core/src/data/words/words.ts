@@ -1,9 +1,11 @@
-import type { WordType } from "../types/wordtypes"
 
 type MappedWordObj = {
   word: string;
   xp: number;
 }
+
+export const WORD_TYPES = ["normal", "java"] as const;
+export type WordType = typeof WORD_TYPES[number];
 
 const MAPPED_WORDS: Record<WordType, MappedWordObj[]> = {
   "normal": [
